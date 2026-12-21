@@ -3988,13 +3988,13 @@ function goTo(gi, node, scroll = true) {
   if (node === g.root && scroll && changed) { const ch = $('ch' + gi); if (ch) textEl.scrollTo({top: ch.offsetTop - 4, behavior: 'smooth'}); }
   store.progress[`${R.col.id}:${gi}`] = node.id; store.last[R.col.id] = gi; saveSoon();
 }
+const onMain = n => { for (; n.parent; n = n.parent) if (n.parent.children[0] !== n) return false; return true; };
 function next() {
   if (R.node.children[0]) return goTo(R.gi, R.node.children[0]);
-  if (R.gi < R.col.games.length - 1) { const g2 = gameAt(R.gi + 1); goTo(R.gi + 1, g2.root); }
+  toast(onMain(R.node) ? 'End of the game' : 'End of this line');   // stay put: never jump to the next chapter
 }
 function prev() {
   if (R.node.parent) return goTo(R.gi, R.node.parent);
-  if (R.gi > 0) { const g = gameAt(R.gi - 1); let n = g.root; while (n.children[0]) n = n.children[0]; goTo(R.gi - 1, n); }
 }
 $('bNext').onclick = next; $('bPrev').onclick = prev;
 let lastTouch = 0;
