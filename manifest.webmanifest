@@ -1,0 +1,22 @@
+{
+  "name": "PGN Reader",
+  "short_name": "PGN Reader",
+  "description": "Read your own PGN files like a chess book: bold main line, indented notes, inline diagrams and a live board.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF8F1",
+  "theme_color": "#FBF8F1",
+  "categories": ["books", "games", "education"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "file_handlers": [
+    {"action": "./", "accept": {"application/x-chess-pgn": [".pgn"], "application/vnd.chess-pgn": [".pgn"]}}
+  ],
+  "launch_handler": {"client_mode": "focus-existing"}
+}
