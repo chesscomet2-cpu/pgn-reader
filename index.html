@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>PGN Reader</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -37,6 +37,8 @@ html.night{
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+html,body,button,label,.mv,figure,.chip,#board,#text{touch-action:manipulation}
+.nav,.flip,.ib,.chip{-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fg{font-family:"CP Fig",var(--serif);font-weight:400;font-size:.92em;line-height:1}
@@ -91,7 +93,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #reader .body{flex:1;display:flex;flex-direction:column;min-height:0}
 .stage{flex:none;display:grid;grid-template-columns:var(--bs) minmax(0,1fr);gap:8px;padding:8px 10px 6px;border-bottom:1px solid var(--line);background:var(--paper)}
 .stage.hide{display:none}
-#board{width:var(--bs);height:var(--bs);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#board{width:var(--bs);height:var(--bs);user-select:none;-webkit-user-select:none}
 #board svg{display:block;width:100%;height:100%}
 .side{display:flex;flex-direction:column;gap:8px}
 .nav{flex:1;border:1.5px solid var(--accent);border-radius:14px;color:var(--accent);font:600 17px var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -3995,6 +3997,8 @@ function prev() {
   if (R.gi > 0) { const g = gameAt(R.gi - 1); let n = g.root; while (n.children[0]) n = n.children[0]; goTo(R.gi - 1, n); }
 }
 $('bNext').onclick = next; $('bPrev').onclick = prev;
+let lastTouch = 0;
+document.addEventListener('touchend', e => { const now = Date.now(); if (now - lastTouch < 350 && e.target.closest('.nav,.flip,.chip,.ib,#board')) { e.preventDefault(); e.target.closest('.nav,.flip,.chip,.ib,#board').click(); } lastTouch = now; }, {passive: false});
 $('flipBtn').onclick = () => { R.flip = !R.flip; goTo(R.gi, R.node, false); };
 bookEl.addEventListener('click', e => {
   const m = e.target.closest('.mv, figure.dg');
